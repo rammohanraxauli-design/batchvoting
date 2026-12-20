@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batch Awards — Best Boy & Best Girl Voting</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-rose-50 text-slate-800 antialiased">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-rose-500 text-lg text-white shadow-sm">
+          🏆
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+            Batch Awards 2026
+          </h1>
+          <p class="text-xs font-medium text-slate-500">
+            Best Boy &amp; Best Girl Official Voting
+          </p>
+        </div>
+      </div>
+
+      <button
+        id="navToggleBtn"
+        type="button"
+        class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+      >
+        <span id="navToggleIcon">🔒</span>
+        <span id="navToggleText">Admin Panel</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: STUDENT VOTING INTERFACE                                    -->
+    <!-- =================================================================== -->
+    <section id="votingView" class="fade-in space-y-6">
+      <!-- Intro Banner -->
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-rose-500 p-6 text-white shadow-lg sm:p-8">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-semibold tracking-wide uppercase">
+              3–2–1 Ranked Choice System
+            </span>
+            <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Cast Your Vote!
+            </h2>
+            <p class="mt-1 max-w-xl text-sm text-indigo-100 sm:text-base">
+              Pick and rank your top <strong>3 Boys</strong> and top <strong>3 Girls</strong>. You cannot pick the same student twice in the same category.
+            </p>
+          </div>
+          <div class="flex shrink-0 gap-2 text-center text-xs font-bold">
+            <div class="rounded-xl bg-white/15 px-3 py-2.5 backdrop-blur-sm">
+              <div class="text-lg">🥇 3</div>
+              <div class="text-indigo-100">1st Place</div>
+            </div>
+            <div class="rounded-xl bg-white/15 px-3 py-2.5 backdrop-blur-sm">
+              <div class="text-lg">🥈 2</div>
+              <div class="text-indigo-100">2nd Place</div>
+            </div>
+            <div class="rounded-xl bg-white/15 px-3 py-2.5 backdrop-blur-sm">
+              <div class="text-lg">🥉 1</div>
+              <div class="text-indigo-100">3rd Place</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ballot Form -->
+      <form id="ballotForm" class="space-y-6" novalidate>
+        <!-- Voter ID Card -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div class="flex-1">
+              <label for="voterIdInput" class="block text-sm font-bold text-slate-900">
+                Voter ID / School Roll Number <span class="text-rose-500">*</span>
+              </label>
+              <p class="mt-0.5 text-xs text-slate-500">
+                Each roll number can only submit one ballot on this device.
+              </p>
+              <input
+                id="voterIdInput"
+                type="text"
+                placeholder="e.g., 12A-014 or ROLL-102"
+                autocomplete="off"
+                class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold uppercase tracking-wide text-slate-900 placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15 sm:max-w-sm"
+              />
+            </div>
+            <div id="voterIdStatus" class="text-xs font-semibold"></div>
+          </div>
+        </div>
+
+        <!-- Voting Categories Grid -->
+        <div class="grid gap-6 lg:grid-cols-2">
+          <!-- Best Boy Card -->
+          <div class="rounded-2xl border border-indigo-200/80 bg-white p-5 shadow-sm sm:p-6">
+            <div class="mb-5 flex items-center justify-between border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-100 text-xl text-indigo-700">
+                  👦
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">Best Boy</h3>
+                  <p class="text-xs font-medium text-slate-500">Select 3 distinct boys</p>
+                </div>
+              </div>
+              <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
+                3 Ranks
+              </span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label for="boy1" class="mb-1.5 flex items-center justify-between text-sm font-semibold text-slate-700">
+                  <span>🥇 1st Choice</span>
+                  <span class="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">3 points</span>
+                </label>
+                <select id="boy1" class="vote-select w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15"></select>
+              </div>
+
+              <div>
+                <label for="boy2" class="mb-1.5 flex items-center justify-between text-sm font-semibold text-slate-700">
+                  <span>🥈 2nd Choice</span>
+                  <span class="rounded-md bg-slate-200 px-2 py-0.5 text-xs font-bold text-slate-700">2 points</span>
+                </label>
+                <select id="boy2" class="vote-select w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15"></select>
+              </div>
+
+              <div>
+                <label for="boy3" class="mb-1.5 flex items-center justify-between text-sm font-semibold text-slate-700">
+                  <span>🥉 3rd Choice</span>
+                  <span class="rounded-md bg-orange-100 px-2 py-0.5 text-xs font-bold text-orange-800">1 point</span>
+                </label>
+                <select id="boy3" class="vote-select w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15"></select>
+              </div>
+            </div>
+
+            <div id="boyError" class="mt-3 hidden rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700"></div>
+          </div>
+
+          <!-- Best Girl Card -->
+          <div class="rounded-2xl border border-rose-200/80 bg-white p-5 shadow-sm sm:p-6">
+            <div class="mb-5 flex items-center justify-between border-b border-slate-100 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-100 text-xl text-rose-700">
+                  👧
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">Best Girl</h3>
+                  <p class="text-xs font-medium text-slate-500">Select 3 distinct girls</p>
+                </div>
+              </div>
+              <span class="rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700">
+                3 Ranks
+              </span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label for="girl1" class="mb-1.5 flex items-center justify-between text-sm font-semibold text-slate-700">
+                  <span>🥇 1st Choice</span>
+                  <span class="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">3 points</span>
+                </label>
+                <select id="girl1" class="vote-select w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 transition focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-rose-500/15"></select>
+              </div>
+
+              <div>
+                <label for="girl2" class="mb-1.5 flex items-center justify-between text-sm font-semibold text-slate-700">
+                  <span>🥈 2nd Choice</span>
+                  <span class="rounded-md bg-slate-200 px-2 py-0.5 text-xs font-bold text-slate-700">2 points</span>
+                </label>
+                <select id="girl2" class="vote-select w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 transition focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-rose-500/15"></select>
+              </div>
+
+              <div>
+                <label for="girl3" class="mb-1.5 flex items-center justify-between text-sm font-semibold text-slate-700">
+                  <span>🥉 3rd Choice</span>
+                  <span class="rounded-md bg-orange-100 px-2 py-0.5 text-xs font-bold text-orange-800">1 point</span>
+                </label>
+                <select id="girl3" class="vote-select w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 transition focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-rose-500/15"></select>
+              </div>
+            </div>
+
+            <div id="girlError" class="mt-3 hidden rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700"></div>
+          </div>
+        </div>
+
+        <!-- Live Ballot Preview Card -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">
+            Live Ballot Preview
+          </h3>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl bg-indigo-50/70 p-4">
+              <div class="mb-2 text-xs font-bold uppercase tracking-wide text-indigo-700">
+                Best Boy Picks
+              </div>
+              <ul id="previewBoys" class="space-y-1.5 text-sm text-slate-700"></ul>
+            </div>
+            <div class="rounded-xl bg-rose-50/70 p-4">
+              <div class="mb-2 text-xs font-bold uppercase tracking-wide text-rose-700">
+                Best Girl Picks
+              </div>
+              <ul id="previewGirls" class="space-y-1.5 text-sm text-slate-700"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Area -->
+        <div id="formGlobalError" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700"></div>
+
+        <div class="flex flex-col items-center justify-between gap-3 sm:flex-row">
+          <p class="text-xs text-slate-500">
+            Please double-check your rankings before submitting. Votes cannot be edited after submission.
+          </p>
+          <button
+            id="submitBallotBtn"
+            type="submit"
+            disabled
+            class="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-rose-500 px-8 py-3.5 text-sm font-extrabold text-white shadow-md transition hover:opacity-95 focus:outline-none focus:ring-4 focus:ring-indigo-500/25 disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
+          >
+            Submit Official Ballot →
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: CONFIRMATION SCREEN (POST-VOTE)                             -->
+    <!-- =================================================================== -->
+    <section id="confirmationView" class="hidden fade-in">
+      <div class="mx-auto max-w-xl rounded-3xl border border-emerald-200 bg-white p-8 text-center shadow-lg">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-3xl">
+          ✅
+        </div>
+        <h2 class="mt-4 text-2xl font-extrabold text-slate-900">
+          Vote Recorded Successfully!
+        </h2>
+        <p class="mt-2 text-sm text-slate-600">
+          Thank you, <span id="confirmedVoterId" class="font-bold text-slate-900"></span>. Your ranked ballot has been securely saved to this device.
+        </p>
+
+        <div id="confirmedSummary" class="mt-6 grid gap-3 text-left sm:grid-cols-2"></div>
+
+        <button
+          id="resetForNextVoterBtn"
+          type="button"
+          class="mt-8 w-full rounded-xl bg-slate-900 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-slate-400/30 sm:w-auto"
+        >
+          Reset Form for Next Voter
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: ADMIN PASSCODE GATE                                         -->
+    <!-- =================================================================== -->
+    <section id="adminLockView" class="hidden fade-in">
+      <div class="mx-auto max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-lg">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-100 text-2xl">
+          🔐
+        </div>
+        <h2 class="mt-4 text-center text-xl font-extrabold text-slate-900">
+          Admin Dashboard Locked
+        </h2>
+        <p class="mt-1 text-center text-sm text-slate-500">
+          Enter the admin passcode to view live leaderboards and export results.
+        </p>
+        <form id="adminLoginForm" class="mt-6 space-y-4">
+          <div>
+            <label for="adminPasscodeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+              Passcode
+            </label>
+            <input
+              id="adminPasscodeInput"
+              type="password"
+              placeholder="Enter passcode"
+              class="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+            />
+          </div>
+          <p id="adminLoginError" class="hidden text-xs font-semibold text-rose-600">
+            Incorrect passcode. Please try again. (Default: admin123)
+          </p>
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/25"
+          >
+            Unlock Dashboard
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: ADMIN RESULTS DASHBOARD                                     -->
+    <!-- =================================================================== -->
+    <section id="adminDashboardView" class="hidden fade-in space-y-6">
+      <!-- Header & Action Buttons -->
+      <div class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">
+            Live Results Dashboard
+          </h2>
+          <p class="text-xs font-medium text-slate-500">
+            Sorted by Total Points → Most 1st Place Votes → Most 2nd Place Votes
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button
+            id="loadDemoBtn"
+            type="button"
+            class="rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
+          >
+            ⚡ Load Demo Votes
+          </button>
+          <button
+            id="exportCsvBtn"
+            type="button"
+            class="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700"
+          >
+            ⬇ Export CSV
+          </button>
+          <button
+            id="resetAllVotesBtn"
+            type="button"
+            class="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-100"
+          >
+            🗑 Reset All Votes
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Stat Cards -->
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-500">Total Ballots</div>
+          <div id="statTotalBallots" class="mt-1 text-2xl font-extrabold text-slate-900">0</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-500">Unique Voters</div>
+          <div id="statUniqueVoters" class="mt-1 text-2xl font-extrabold text-slate-900">0</div>
+        </div>
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wide text-indigo-600">Leading Boy</div>
+          <div id="statLeadingBoy" class="mt-1 truncate text-lg font-extrabold text-indigo-900">—</div>
+        </div>
+        <div class="rounded-2xl border border-rose-200 bg-rose-50/50 p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-600">Leading Girl</div>
+          <div id="statLeadingGirl" class="mt-1 truncate text-lg font-extrabold text-rose-900">—</div>
+        </div>
+      </div>
+
+      <!-- Leaderboards -->
+      <div class="grid gap-6 xl:grid-cols-2">
+        <!-- Boys Leaderboard -->
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div class="flex items-center justify-between border-b border-slate-100 bg-indigo-50/60 px-5 py-4">
+            <h3 class="font-extrabold text-indigo-950">👦 Best Boy Leaderboard</h3>
+            <span class="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-indigo-700 shadow-sm">
+              3–2–1 Points
+            </span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <tr>
+                  <th class="px-4 py-3">Rank</th>
+                  <th class="px-4 py-3">Student</th>
+                  <th class="px-4 py-3 text-right">Pts</th>
+                  <th class="px-3 py-3 text-center">1st</th>
+                  <th class="px-3 py-3 text-center">2nd</th>
+                  <th class="px-3 py-3 text-center">3rd</th>
+                </tr>
+              </thead>
+              <tbody id="boysLeaderboardBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Girls Leaderboard -->
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div class="flex items-center justify-between border-b border-slate-100 bg-rose-50/60 px-5 py-4">
+            <h3 class="font-extrabold text-rose-950">👧 Best Girl Leaderboard</h3>
+            <span class="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-rose-700 shadow-sm">
+              3–2–1 Points
+            </span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <tr>
+                  <th class="px-4 py-3">Rank</th>
+                  <th class="px-4 py-3">Student</th>
+                  <th class="px-4 py-3 text-right">Pts</th>
+                  <th class="px-3 py-3 text-center">1st</th>
+                  <th class="px-3 py-3 text-center">2nd</th>
+                  <th class="px-3 py-3 text-center">3rd</th>
+                </tr>
+              </thead>
+              <tbody id="girlsLeaderboardBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Setup & Multi-Device Guide -->
+      <details class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <summary class="cursor-pointer text-sm font-bold text-slate-800">
+          ℹ️ Setup Guide: Editing Names, Passcode &amp; Multi-Device Voting
+        </summary>
+        <div class="mt-3 space-y-2 text-xs leading-relaxed text-slate-600">
+          <p>
+            <strong>1. Edit student names &amp; passcode:</strong> Open this HTML file in any text editor (VS Code, Notepad) and edit the <code>BOYS_LIST</code>, <code>GIRLS_LIST</code>, and <code>ADMIN_PASSCODE</code> constants at the very top of the <code>&lt;script&gt;</code> tag.
+          </p>
+          <p>
+            <strong>2. Single-device (Kiosk) mode:</strong> By default, votes are stored in your browser's <code>localStorage</code> so this works offline immediately on one laptop/tablet where students take turns voting.
+          </p>
+          <p>
+            <strong>3. Multi-device voting (phones):</strong> To let everyone vote from their own phone and combine all results centrally, replace the <code>saveBallots()</code> / <code>loadBallots()</code> helper functions with a <strong>Firebase Firestore</strong> collection or a <strong>Google Apps Script Web App</strong> connected to a Google Sheet.
+          </p>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- Custom Confirmation Modal (avoids browser confirm/alert) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+      <h3 class="text-lg font-extrabold text-slate-900">Reset All Votes?</h3>
+      <p class="mt-2 text-sm text-slate-600">
+        This will permanently delete all recorded ballots and voter IDs from this browser. This action cannot be undone.
+      </p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          Cancel
+        </button>
+        <button id="confirmResetBtn" type="button" class="rounded-xl bg-rose-600 px-4 py-2 text-sm font-bold text-white hover:bg-rose-700">
+          Yes, Delete All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-lg"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION SCRIPT                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * 1. EDITABLE CONFIGURATION
+     *    Change the student lists and admin passcode below.
+     * =====================================================================
+     */
+    const BOYS_LIST = [
+      "Aarav Sharma",
+      "Rohan Verma",
+      "Kabir Mehta",
+      "Vivaan Gupta",
+      "Aditya Nair",
+      "Siddharth Rao",
+      "Ishaan Kapoor",
+      "Dev Patel"
+    ];
+
+    const GIRLS_LIST = [
+      "Ananya Iyer",
+      "Diya Singh",
+      "Meera Joshi",
+      "Riya Malhotra",
+      "Kavya Reddy",
+      "Priya Nair",
+      "Sneha Kapoor",
+      "Tara Deshmukh"
+    ];
+
+    const ADMIN_PASSCODE = "admin123";
+    const STORAGE_KEY = "school_batch_voting_ballots_v1";
+
+    /**
+     * =====================================================================
+     * 2. STATE & STORAGE HELPERS
+     * =====================================================================
+     */
+    let isAdminUnlocked = false;
+    let currentView = "voting"; // 'voting' | 'confirmation' | 'admin'
+
+    function loadBallots() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        console.error("Failed to read localStorage:", e);
+        return [];
+      }
+    }
+
+    function saveBallots(ballots) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ballots));
+      } catch (e) {
+        console.error("Failed to save localStorage:", e);
+        showToast("Storage error: could not save ballot.");
+      }
+    }
+
+    function normalizeVoterId(id) {
+      return id.trim().toUpperCase();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
+    }
+
+    /**
+     * =====================================================================
+     * 3. DOM ELEMENTS
+     * =====================================================================
+     */
+    const votingView = document.getElementById("votingView");
+    const confirmationView = document.getElementById("confirmationView");
+    const adminLockView = document.getElementById("adminLockView");
+    const adminDashboardView = document.getElementById("adminDashboardView");
+
+    const navToggleBtn = document.getElementById("navToggleBtn");
+    const navToggleIcon = document.getElementById("navToggleIcon");
+    const navToggleText = document.getElementById("navToggleText");
+
+    const voterIdInput = document.getElementById("voterIdInput");
+    const voterIdStatus = document.getElementById("voterIdStatus");
+    const boySelects = [
+      document.getElementById("boy1"),
+      document.getElementById("boy2"),
+      document.getElementById("boy3")
+    ];
+    const girlSelects = [
+      document.getElementById("girl1"),
+      document.getElementById("girl2"),
+      document.getElementById("girl3")
+    ];
+    const boyError = document.getElementById("boyError");
+    const girlError = document.getElementById("girlError");
+    const formGlobalError = document.getElementById("formGlobalError");
+    const submitBallotBtn = document.getElementById("submitBallotBtn");
+
+    /**
+     * =====================================================================
+     * 4. VIEW SWITCHING
+     * =====================================================================
+     */
+    function switchView(target) {
+      currentView = target;
+      votingView.classList.add("hidden");
+      confirmationView.classList.add("hidden");
+      adminLockView.classList.add("hidden");
+      adminDashboardView.classList.add("hidden");
+
+      if (target === "voting") {
+        votingView.classList.remove("hidden");
+        navToggleIcon.textContent = "🔒";
+        navToggleText.textContent = "Admin Panel";
+      } else if (target === "confirmation") {
+        confirmationView.classList.remove("hidden");
+        navToggleIcon.textContent = "🔒";
+        navToggleText.textContent = "Admin Panel";
+      } else if (target === "admin") {
+        navToggleIcon.textContent = "🗳";
+        navToggleText.textContent = "Back to Voting";
+        if (isAdminUnlocked) {
+          adminDashboardView.classList.remove("hidden");
+          renderAdminDashboard();
+        } else {
+          adminLockView.classList.remove("hidden");
+          document.getElementById("adminPasscodeInput").focus();
+        }
+      }
+    }
+
+    navToggleBtn.addEventListener("click", () => {
+      if (currentView === "admin") {
+        switchView("voting");
+      } else {
+        switchView("admin");
+      }
+    });
+
+    /**
+     * =====================================================================
+     * 5. DROPDOWN POPULATION & LIVE VALIDATION
+     * =====================================================================
+     */
+    function populateSelects(selects, names, placeholderPrefix) {
+      selects.forEach((select, idx) => {
+        const currentValue = select.value;
+        select.innerHTML = "";
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = `— Select ${placeholderPrefix} #${idx + 1} —`;
+        select.appendChild(defaultOpt);
+
+        names.forEach((name) => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          select.appendChild(opt);
+        });
+
+        select.value = currentValue;
+      });
+    }
+
+    function syncDisabledOptions(selects) {
+      const selectedValues = selects.map((s) => s.value).filter(Boolean);
+      selects.forEach((select) => {
+        const myVal = select.value;
+        Array.from(select.options).forEach((opt) => {
+          if (!opt.value) return;
+          opt.disabled = opt.value !== myVal && selectedValues.includes(opt.value);
+        });
+      });
+    }
+
+    function hasDuplicates(values) {
+      const nonEmpty = values.filter(Boolean);
+      return new Set(nonEmpty).size !== nonEmpty.length;
+    }
+
+    function renderPreviewList(containerId, values) {
+      const ul = document.getElementById(containerId);
+      const medals = ["🥇 1st (3 pts)", "🥈 2nd (2 pts)", "🥉 3rd (1 pt)"];
+      ul.innerHTML = values
+        .map((val, i) => {
+          const display = val
+            ? `<span class="font-bold text-slate-900">${escapeHtml(val)}</span>`
+            : `<span class="italic text-slate-400">Not selected yet</span>`;
+          return `<li class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-500">${medals[i]}</span>
+            <span class="truncate">${display}</span>
+          </li>`;
+        })
+        .join("");
+    }
+
+    function validateForm() {
+      syncDisabledOptions(boySelects);
+      syncDisabledOptions(girlSelects);
+
+      const rawId = voterIdInput.value;
+      const voterId = normalizeVoterId(rawId);
+      const ballots = loadBallots();
+      const alreadyVoted = voterId && ballots.some((b) => b.voterId === voterId);
+
+      // Voter ID status badge
+      if (!voterId) {
+        voterIdStatus.textContent = "";
+      } else if (alreadyVoted) {
+        voterIdStatus.innerHTML = `<span class="rounded-lg bg-rose-100 px-2.5 py-1 text-rose-700">⚠ Roll # ${escapeHtml(voterId)} already voted</span>`;
+      } else {
+        voterIdStatus.innerHTML = `<span class="rounded-lg bg-emerald-100 px-2.5 py-1 text-emerald-700">✓ Eligible to vote</span>`;
+      }
+
+      const boyVals = boySelects.map((s) => s.value);
+      const girlVals = girlSelects.map((s) => s.value);
+
+      renderPreviewList("previewBoys", boyVals);
+      renderPreviewList("previewGirls", girlVals);
+
+      const boyDup = hasDuplicates(boyVals);
+      const girlDup = hasDuplicates(girlVals);
+
+      boyError.classList.toggle("hidden", !boyDup);
+      if (boyDup) boyError.textContent = "You cannot select the same boy more than once.";
+
+      girlError.classList.toggle("hidden", !girlDup);
+      if (girlDup) girlError.textContent = "You cannot select the same girl more than once.";
+
+      const allBoysFilled = boyVals.every(Boolean);
+      const allGirlsFilled = girlVals.every(Boolean);
+
+      const isValid =
+        Boolean(voterId) &&
+        !alreadyVoted &&
+        allBoysFilled &&
+        allGirlsFilled &&
+        !boyDup &&
+        !girlDup;
+
+      submitBallotBtn.disabled = !isValid;
+      formGlobalError.classList.add("hidden");
+      return isValid;
+    }
+
+    voterIdInput.addEventListener("input", validateForm);
+    [...boySelects, ...girlSelects].forEach((sel) => {
+      sel.addEventListener("change", validateForm);
+    });
+
+    /**
+     * =====================================================================
+     * 6. FORM SUBMISSION & CONFIRMATION
+     * =====================================================================
+     */
+    document.getElementById("ballotForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!validateForm()) {
+        formGlobalError.textContent = "Please enter a unique Voter ID and select 3 distinct boys and 3 distinct girls.";
+        formGlobalError.classList.remove("hidden");
+        return;
+      }
+
+      const voterId = normalizeVoterId(voterIdInput.value);
+      const boys = boySelects.map((s) => s.value);
+      const girls = girlSelects.map((s) => s.value);
+
+      const ballots = loadBallots();
+      ballots.push({
+        voterId,
+        boys,
+        girls,
+        timestamp: new Date().toISOString()
+      });
+      saveBallots(ballots);
+
+      // Show confirmation view
+      document.getElementById("confirmedVoterId").textContent = voterId;
+      document.getElementById("confirmedSummary").innerHTML = `
+        <div class="rounded-xl bg-indigo-50 p-3.5 text-xs">
+          <div class="mb-1.5 font-bold uppercase text-indigo-700">Best Boy Picks</div>
+          <div>🥇 ${escapeHtml(boys[0])} <span class="text-slate-500">(3 pts)</span></div>
+          <div>🥈 ${escapeHtml(boys[1])} <span class="text-slate-500">(2 pts)</span></div>
+          <div>🥉 ${escapeHtml(boys[2])} <span class="text-slate-500">(1 pt)</span></div>
+        </div>
+        <div class="rounded-xl bg-rose-50 p-3.5 text-xs">
+          <div class="mb-1.5 font-bold uppercase text-rose-700">Best Girl Picks</div>
+          <div>🥇 ${escapeHtml(girls[0])} <span class="text-slate-500">(3 pts)</span></div>
+          <div>🥈 ${escapeHtml(girls[1])} <span class="text-slate-500">(2 pts)</span></div>
+          <div>🥉 ${escapeHtml(girls[2])} <span class="text-slate-500">(1 pt)</span></div>
+        </div>
+      `;
+
+      switchView("confirmation");
+    });
+
+    document.getElementById("resetForNextVoterBtn").addEventListener("click", () => {
+      document.getElementById("ballotForm").reset();
+      validateForm();
+      switchView("voting");
+      voterIdInput.focus();
+    });
+
+    /**
+     * =====================================================================
+     * 7. ADMIN LOGIN & DASHBOARD LOGIC (3-2-1 SCORING + TIE-BREAKERS)
+     * =====================================================================
+     */
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = document.getElementById("adminPasscodeInput").value;
+      const errEl = document.getElementById("adminLoginError");
+
+      if (entered === ADMIN_PASSCODE) {
+        isAdminUnlocked = true;
+        errEl.classList.add("hidden");
+        document.getElementById("adminPasscodeInput").value = "";
+        switchView("admin");
+      } else {
+        errEl.classList.remove("hidden");
+      }
+    });
+
+    function computeLeaderboard(namesList, ballots, categoryKey) {
+      const statsMap = {};
+      namesList.forEach((name) => {
+        statsMap[name] = { name, points: 0, first: 0, second: 0, third: 0, tieBreakerUsed: false };
+      });
+
+      ballots.forEach((ballot) => {
+        const picks = ballot[categoryKey] || [];
+        if (picks[0] && statsMap[picks[0]]) {
+          statsMap[picks[0]].points += 3;
+          statsMap[picks[0]].first += 1;
+        }
+        if (picks[1] && statsMap[picks[1]]) {
+          statsMap[picks[1]].points += 2;
+          statsMap[picks[1]].second += 1;
+        }
+        if (picks[2] && statsMap[picks[2]]) {
+          statsMap[picks[2]].points += 1;
+          statsMap[picks[2]].third += 1;
+        }
+      });
+
+      const list = Object.values(statsMap);
+
+      // Sort: Points DESC -> 1st votes DESC -> 2nd votes DESC -> Name ASC
+      list.sort((a, b) => {
+        if (b.points !== a.points) return b.points - a.points;
+        if (b.first !== a.first) return b.first - a.first;
+        if (b.second !== a.second) return b.second - a.second;
+        return a.name.localeCompare(b.name);
+      });
+
+      // Mark rows where total points tied with an adjacent candidate (with > 0 pts)
+      for (let i = 0; i < list.length; i++) {
+        const curr = list[i];
+        if (curr.points === 0) continue;
+        const prev = list[i - 1];
+        const next = list[i + 1];
+        if ((prev && prev.points === curr.points) || (next && next.points === curr.points)) {
+          curr.tieBreakerUsed = true;
+        }
+      }
+
+      return list;
+    }
+
+    function renderLeaderboardTable(tbodyId, rows, hasVotes) {
+      const tbody = document.getElementById(tbodyId);
+      tbody.innerHTML = rows
+        .map((row, index) => {
+          const rank = index + 1;
+          const isWinner = hasVotes && rank === 1 && row.points > 0;
+          const rankBadge = isWinner
+            ? `<span class="inline-flex items-center gap-1 rounded-lg bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-800">🏆 #1</span>`
+            : `<span class="text-xs font-bold text-slate-500">#${rank}</span>`;
+
+          const tieBadge = row.tieBreakerUsed
+            ? `<span title="Tied on total points — ranked by 1st/2nd place votes" class="ml-1.5 inline-block rounded bg-violet-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-violet-700">Tie-break</span>`
+            : "";
+
+          return `
+            <tr class="${isWinner ? "bg-amber-50/50" : "hover:bg-slate-50/80"}">
+              <td class="whitespace-nowrap px-4 py-3">${rankBadge}</td>
+              <td class="px-4 py-3 font-semibold text-slate-900">
+                ${escapeHtml(row.name)}${tieBadge}
+              </td>
+              <td class="px-4 py-3 text-right font-extrabold text-slate-900">${row.points}</td>
+              <td class="px-3 py-3 text-center text-xs font-semibold text-amber-700">${row.first}</td>
+              <td class="px-3 py-3 text-center text-xs font-semibold text-slate-600">${row.second}</td>
+              <td class="px-3 py-3 text-center text-xs font-semibold text-orange-700">${row.third}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAdminDashboard() {
+      const ballots = loadBallots();
+      const uniqueVoters = new Set(ballots.map((b) => b.voterId)).size;
+      const boysBoard = computeLeaderboard(BOYS_LIST, ballots, "boys");
+      const girlsBoard = computeLeaderboard(GIRLS_LIST, ballots, "girls");
+
+      document.getElementById("statTotalBallots").textContent = ballots.length;
+      document.getElementById("statUniqueVoters").textContent = uniqueVoters;
+      document.getElementById("statLeadingBoy").textContent =
+        ballots.length && boysBoard[0].points > 0
+          ? `${boysBoard[0].name} (${boysBoard[0].points} pts)`
+          : "—";
+      document.getElementById("statLeadingGirl").textContent =
+        ballots.length && girlsBoard[0].points > 0
+          ? `${girlsBoard[0].name} (${girlsBoard[0].points} pts)`
+          : "—";
+
+      renderLeaderboardTable("boysLeaderboardBody", boysBoard, ballots.length > 0);
+      renderLeaderboardTable("girlsLeaderboardBody", girlsBoard, ballots.length > 0);
+    }
+
+    /**
+     * =====================================================================
+     * 8. ADMIN ACTIONS: DEMO DATA, CSV EXPORT, RESET
+     * =====================================================================
+     */
+    document.getElementById("loadDemoBtn").addEventListener("click", () => {
+      const ballots = loadBallots();
+      const sampleCount = 10;
+      const existingIds = new Set(ballots.map((b) => b.voterId));
+
+      for (let i = 1; i <= sampleCount; i++) {
+        let demoId = `DEMO-${String(i).padStart(2, "0")}`;
+        let suffix = 1;
+        while (existingIds.has(demoId)) {
+          demoId = `DEMO-${String(i).padStart(2, "0")}-${suffix++}`;
+        }
+        existingIds.add(demoId);
+
+        const boysPick = shuffleCopy(BOYS_LIST).slice(0, 3);
+        const girlsPick = shuffleCopy(GIRLS_LIST).slice(0, 3);
+        ballots.push({
+          voterId: demoId,
+          boys: boysPick,
+          girls: girlsPick,
+          timestamp: new Date().toISOString()
+        });
+      }
+
+      saveBallots(ballots);
+      renderAdminDashboard();
+      showToast(`Added ${sampleCount} demo ballots!`);
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const ballots = loadBallots();
+      const boysBoard = computeLeaderboard(BOYS_LIST, ballots, "boys");
+      const girlsBoard = computeLeaderboard(GIRLS_LIST, ballots, "girls");
+
+      const lines = [
+        ["Category", "Rank", "Student Name", "Total Points", "1st Place (3pt)", "2nd Place (2pt)", "3rd Place (1pt)", "Tie-Breaker Used"].join(",")
+      ];
+
+      boysBoard.forEach((r, idx) => {
+        lines.push(["Best Boy", idx + 1, csvEscape(r.name), r.points, r.first, r.second, r.third, r.tieBreakerUsed ? "Yes" : "No"].join(","));
+      });
+      girlsBoard.forEach((r, idx) => {
+        lines.push(["Best Girl", idx + 1, csvEscape(r.name), r.points, r.first, r.second, r.third, r.tieBreakerUsed ? "Yes" : "No"].join(","));
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `batch_voting_results_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Results exported to CSV!");
+    });
+
+    // Reset modal
+    const confirmModal = document.getElementById("confirmModal");
+    document.getElementById("resetAllVotesBtn").addEventListener("click", () => {
+      confirmModal.classList.remove("hidden");
+      confirmModal.classList.add("flex");
+    });
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+      confirmModal.classList.remove("flex");
+    });
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      confirmModal.classList.add("hidden");
+      confirmModal.classList.remove("flex");
+      renderAdminDashboard();
+      validateForm();
+      showToast("All votes have been reset.");
+    });
+
+    /**
+     * =====================================================================
+     * 9. UTILITIES & INITIALIZATION
+     * =====================================================================
+     */
+    function shuffleCopy(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function csvEscape(str) {
+      const s = String(str);
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
+    // Boot
+    populateSelects(boySelects, BOYS_LIST, "Boy");
+    populateSelects(girlSelects, GIRLS_LIST, "Girl");
+    validateForm();
+  </script>
+</body>
+</html>
